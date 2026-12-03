@@ -38,6 +38,6 @@ const menuSchema = new mongoose.Schema({
     timestamps: true
 });
 
-const Menu = mongoose.model("Menu", menuSchema);
+const Menu = mongoose.model("Menu", menuSchema, "menu_data");
 
 module.exports = Menu;
