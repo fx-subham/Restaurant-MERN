@@ -89,3 +89,16 @@
 .checkout-container > a {
   color: #ff7629;
 }
+@media (max-width: 480px) {
+  .checkout-container {
+    padding: 35px 15px;
+  }
+
+  .checkout-container h1 {
+    font-size: 28px;
+  }
+
+  .checkout-container form {
+    padding: 20px;
+  }
+}

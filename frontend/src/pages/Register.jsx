@@ -1,7 +1,9 @@
 
+import API_URL from "../config";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./Register.css";
+
 function Register() {
   const navigate = useNavigate();
 
@@ -12,13 +14,13 @@ function Register() {
   const [loading, setLoading] = useState(false);
 
   const handleRegister = async (e) => {
-    e.preventDefault(); 
+    e.preventDefault();
     setMessage("");
     setLoading(true);
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/auth/register",
+        `${API_URL}/api/auth/register`,
         {
           method: "POST",
           headers: {

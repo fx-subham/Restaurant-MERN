@@ -2,15 +2,17 @@
 import "./Menu.css";
 import { useEffect, useState } from "react";
 import { useCart } from "../context/CartContext";
+import API_URL from "../config";
 
 function Menu() {
   const { addToCart } = useCart();
 
   const [menus, setMenus] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/menu")
+    fetch(`${API_URL}/api/menu`)
       .then((res) => {
         if (!res.ok) {
           throw new Error("Failed to fetch menu");
@@ -18,7 +20,7 @@ function Menu() {
         return res.json();
       })
       .then((data) => setMenus(data))
-      .catch((err) => console.error("Menu error:", err))
+      .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   }, []);
 
@@ -30,6 +32,10 @@ function Menu() {
 
         {loading ? (
           <p>Loading menu...</p>
+        ) : error ? (
+          <p className="checkout-error">
+            {error}. Please try again later.
+          </p>
         ) : menus.filter((item) => item.isAvailable).length === 0 ? (
           <p>No food items are currently available.</p>
         ) : (

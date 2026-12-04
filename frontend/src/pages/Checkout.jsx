@@ -1,8 +1,8 @@
-
 import { useState } from "react";
 import { Link, useNavigate, Navigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
+import API_URL from "../config";
 import "./Checkout.css";
 
 function Checkout() {
@@ -22,7 +22,6 @@ function Checkout() {
     0
   );
 
-  // Protect checkout
   if (!isLoggedIn) {
     return <Navigate to="/login" replace />;
   }
@@ -39,25 +38,22 @@ function Checkout() {
     setLoading(true);
 
     try {
-      const response = await fetch(
-        "http://localhost:5000/api/orders",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify({
-            customerName,
-            phone,
-            address,
-            items: cart.map((item) => ({
-              _id: item._id,
-              quantity: item.quantity,
-            })),
-          }),
-        }
-      );
+      const response = await fetch(`${API_URL}/api/orders`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          customerName,
+          phone,
+          address,
+          items: cart.map((item) => ({
+            _id: item._id,
+            quantity: item.quantity,
+          })),
+        }),
+      });
 
       const data = await response.json();
 
@@ -66,10 +62,8 @@ function Checkout() {
       }
 
       clearCart();
-
       alert("Order placed successfully!");
       navigate("/menu");
-
     } catch (err) {
       setError(err.message);
     } finally {

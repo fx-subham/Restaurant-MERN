@@ -9,80 +9,6 @@
   font-family: 'Poppins', sans-serif;
 }
 
-/* NAVBAR */
-.home-page .navbar {
-  width: 100%;
-  min-height: 85px;
-  padding: 15px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #1b1b1b;
-  border-bottom: 1px solid #303030;
-  gap: 20px;
-}
-
-.home-page .logo {
-  font-size: 30px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-
-.home-page .logo span,
-.home-footer h2 span {
-  color: #ff7628;
-}
-
-.home-page .nav-links {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-}
-
-.home-page .nav-links a {
-  color: white;
-  text-decoration: none;
-  transition: 0.3s;
-}
-
-.home-page .nav-links a:hover {
-  color: #ff7628;
-}
-
-.welcome-user {
-  font-size: 14px;
-  white-space: nowrap;
-}
-
-.signup-btn,
-.order-btn {
-  display: inline-block;
-  background: #ff7628;
-  color: white;
-  text-decoration: none;
-  padding: 14px 24px;
-  border-radius: 8px;
-  font-weight: bold;
-  transition: 0.3s;
-}
-
-.signup-btn:hover,
-.order-btn:hover {
-  background: white;
-  color: #ff7628;
-  transform: translateY(-3px);
-}
-
-.logout-btn {
-  background: #ff6b35;
-  color: white;
-  border: none;
-  padding: 10px 18px;
-  border-radius: 7px;
-  cursor: pointer;
-  font-weight: 600;
-}
-
 /* HERO SECTION */
 .home-page .hero {
   width: 100%;
@@ -365,6 +291,10 @@
   margin-bottom: 12px;
 }
 
+.home-footer h2 span {
+  color: #ff7628;
+}
+
 .home-footer > p {
   color: #999;
   font-size: 14px;
@@ -411,18 +341,7 @@
 }
 
 @media (max-width: 700px) {
-  .home-page .navbar {
-    padding: 18px 5%;
-    flex-wrap: wrap;
-  }
-
-  .home-page .nav-links {
-    flex-wrap: wrap;
-    gap: 15px;
-    font-size: 13px;
-  }
-
-  .hero {
+  .home-page .hero {
     flex-direction: column;
     text-align: center;
     padding: 55px 7%;

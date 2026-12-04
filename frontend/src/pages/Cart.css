@@ -90,14 +90,20 @@
   margin-bottom: 20px;
 }
 
-.cart-summary button {
+.cart-summary .checkout-btn {
+  display: inline-block;
   padding: 14px 24px;
   background: #ff7629;
   color: white;
-  border: none;
+  text-decoration: none;
   border-radius: 7px;
   font-weight: bold;
   cursor: pointer;
+  transition: background 0.3s;
+}
+
+.cart-summary .checkout-btn:hover {
+  background: #e85e13;
 }
 
 @media (max-width: 600px) {

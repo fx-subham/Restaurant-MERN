@@ -1,13 +1,15 @@
+
 import { createContext, useContext, useState } from "react";
 
 const CartContext = createContext();
 
 export function CartProvider({ children }) {
-  const clearCart = () => {
-    updateCart([]);
-  };
   const [cart, setCart] = useState(() => {
-    return JSON.parse(localStorage.getItem("cart")) || [];
+    try {
+      return JSON.parse(localStorage.getItem("cart")) || [];
+    } catch {
+      return [];
+    }
   });
 
   const updateCart = (updatedCart) => {
@@ -15,8 +17,14 @@ export function CartProvider({ children }) {
     localStorage.setItem("cart", JSON.stringify(updatedCart));
   };
 
+  const clearCart = () => {
+    updateCart([]);
+  };
+
   const addToCart = (item) => {
-    const existingItem = cart.find((cartItem) => cartItem._id === item._id);
+    const existingItem = cart.find(
+      (cartItem) => cartItem._id === item._id
+    );
 
     if (existingItem) {
       increaseQuantity(item._id);
@@ -27,7 +35,9 @@ export function CartProvider({ children }) {
 
   const increaseQuantity = (id) => {
     const updatedCart = cart.map((item) =>
-      item._id === id ? { ...item, quantity: item.quantity + 1 } : item,
+      item._id === id
+        ? { ...item, quantity: item.quantity + 1 }
+        : item
     );
 
     updateCart(updatedCart);
@@ -36,7 +46,9 @@ export function CartProvider({ children }) {
   const decreaseQuantity = (id) => {
     const updatedCart = cart
       .map((item) =>
-        item._id === id ? { ...item, quantity: item.quantity - 1 } : item,
+        item._id === id
+          ? { ...item, quantity: item.quantity - 1 }
+          : item
       )
       .filter((item) => item.quantity > 0);
 
