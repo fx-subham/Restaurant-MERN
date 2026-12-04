@@ -55,9 +55,7 @@ router.post("/", authMiddleware, async (req, res) => {
       items: orderItems,
       totalPrice,
     });
-    console.log("ORDER SAVED:", order._id);
-    console.log("DATABASE:", Order.db.name);
-    console.log("COLLECTION:", Order.collection.name);
+    
 
     res.status(201).json({
       message: "Order placed successfully!",
