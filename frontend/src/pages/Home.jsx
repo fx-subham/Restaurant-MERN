@@ -6,19 +6,19 @@ function Home() {
   const featuredFoods = [
     {
       name: "Paneer Pizza",
-      price: "₹250",
+      price: "₹180",
       image: "https://images.unsplash.com/photo-1513104890138-7c749659a591",
       description: "Delicious cheesy pizza with fresh toppings.",
     },
     {
       name: "Veg Burger",
-      price: "₹120",
+      price: "₹80",
       image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd",
       description: "Fresh vegetable burger with tasty sauces.",
     },
     {
       name: "Veg Biryani",
-      price: "₹180",
+      price: "₹120",
       image: "https://images.unsplash.com/photo-1589302168068-964664d93dc0",
       description: "Aromatic biryani prepared with fresh spices.",
     },
