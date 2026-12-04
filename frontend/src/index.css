@@ -13,8 +13,8 @@ html {
 
 body {
   font-family: 'Poppins', sans-serif;
-  background: #111111;
-  color: #ffffff;
+  background: #111;
+  color: white;
   min-width: 320px;
   min-height: 100vh;
 }
@@ -27,10 +27,6 @@ textarea {
 
 button {
   cursor: pointer;
-}
-
-a {
-  text-decoration: none;
 }
 
 #root {
